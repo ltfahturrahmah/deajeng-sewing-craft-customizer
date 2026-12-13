@@ -32,10 +32,10 @@ deajengsewingcraft/
 ├── README.md
 ├── .agents/
 │   └── skills/
+│       ├── PRD-SKILL.md                               # PRD generator skill
 │       └── mvp-scoping/
-│           └── SKILL.md                               # Installed MVP scoping framework skill
+│           └── SKILL.md                               # MVP scoping framework skill
 └── docs/
-    ├── PRD-SKILL.md                                   # PRD generator skill
     └── tasks/
         ├── prd-interactive-bag-customizer.md          # Full Product Requirements Document (PRD)
         └── mvp-scope-interactive-bag-customizer.md    # MVP Scope, Parallel Prototyping & Not Doing List
@@ -49,6 +49,8 @@ deajengsewingcraft/
 |---|---|---|
 | [Product Requirements Document (PRD)](./docs/tasks/prd-interactive-bag-customizer.md) | Detailed user stories (`US-001`–`US-009`), functional requirements (`FR-1`–`FR-10`), Google Sheets schema, WhatsApp receipt template, and technical specs. | PM, Design, Engineering |
 | [MVP Scope & Not Doing List](./docs/tasks/mvp-scope-interactive-bag-customizer.md) | Core hypothesis, Primary JTBD, Parallel Prototyping comparison, prioritized User Story table, v1 vs. V2 boundaries, and explicit Not Doing list. | PM, Client, Stakeholders |
+| [PRD Generator Skill](./.agents/skills/PRD-SKILL.md) | Reusable workflow for generating and saving feature PRDs. | Copilot, PM, Engineering |
+| [MVP Scoping Skill](./.agents/skills/mvp-scoping/SKILL.md) | Reusable framework for MVP boundaries, user stories, and parallel prototyping. | Copilot, PM, Stakeholders |
 
 ---
 
