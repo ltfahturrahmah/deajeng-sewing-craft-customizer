@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De Ajeng Sewing Craft — Interactive Heritage Bag Atelier (Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #FAF6F0;
+      --ivory-deep: #F2EAE0;
+      --paper: #FFFDF9;
+      --maroon: #6B1D2A;
+      --maroon-dark: #4B121C;
+      --maroon-soft: #8D2B3B;
+      --gold: #C6A25B;
+      --gold-light: #E6CFA0;
+      --gold-dark: #9B7834;
+      --charcoal: #2A2422;
+      --muted: #6E625D;
+      --border: #E5D9C8;
+      --success: #2E6B4E;
+      --shadow-sm: 0 4px 14px rgba(42, 36, 34, 0.06);
+      --shadow-md: 0 12px 32px rgba(75, 18, 28, 0.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(198, 162, 91, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(107, 29, 42, 0.07), transparent 40%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+      color: var(--ivory);
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(75, 18, 28, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(198, 162, 91, 0.15);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: #FFFDF9;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    .proto-badge {
+      background: rgba(198, 162, 91, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Atelier Grid */
+    main {
+      max-width: 1240px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 310px minmax(320px, 1fr) 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* LEFT: Boutique Cash Register */
+    .register-card {
+      background: linear-gradient(180deg, #5A1622 0%, #3E0E17 100%);
+      color: var(--ivory);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 86px;
+    }
+
+    .register-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .register-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .register-led {
+      background: #1A1412;
+      border: 2px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: right;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .led-caption {
+      font-size: 0.68rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .led-total {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #F7E4B4;
+      letter-spacing: 0.5px;
+      transition: transform 0.18s ease;
+    }
+
+    .led-total.bump {
+      transform: scale(1.05);
+    }
+
+    .receipt-paper {
+      background: #FFFDF7;
+      color: var(--charcoal);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-top: 4px dashed var(--gold);
+      font-size: 0.83rem;
+      min-height: 128px;
+    }
+
+    .receipt-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .receipt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .receipt-item-name {
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .receipt-item-sub {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .receipt-item-price {
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--maroon);
+    }
+
+    .register-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      min-height: 44px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D5B36A 0%, #B88F42 100%);
+      color: #2A1610;
+      box-shadow: 0 4px 12px rgba(198, 162, 91, 0.35);
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-maroon {
+      background: var(--maroon);
+      color: var(--ivory);
+    }
+
+    .btn-maroon:hover { background: var(--maroon-soft); }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+      border: 1px solid rgba(198, 162, 91, 0.45);
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      min-height: 40px;
+    }
+
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+    }
+
+    .btn-outline:hover { background: var(--ivory-deep); }
+
+    /* CENTER: Atelier Stage */
+    .stage-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fabric-pill {
+      background: rgba(107, 29, 42, 0.08);
+      color: var(--maroon);
+      border: 1px solid rgba(107, 29, 42, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stage-canvas-wrap {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F5EDE2 70%, #EADCCB 100%);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: 4px 0 16px;
+      box-shadow: inset 0 2px 16px rgba(107, 29, 42, 0.05);
+    }
+
+    .stage-svg {
+      width: 88%;
+      height: 88%;
+      overflow: visible;
+      transition: transform 0.25s ease;
+    }
+
+    .overlay-layer {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform-origin: center;
+    }
+
+    .overlay-hidden {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    .stage-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-bag-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--maroon-dark);
+    }
+
+    .stage-bag-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* RIGHT: Customization Shelf */
+    .panel-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--maroon-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-step {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: rgba(198, 162, 91, 0.16);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      min-height: 44px;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #FFFDF9;
+    }
+
+    .option-btn.active {
+      border-color: var(--maroon);
+      background: rgba(107, 29, 42, 0.06);
+      box-shadow: 0 0 0 2px rgba(107, 29, 42, 0.14);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #EFEAE4;
+    }
+
+    .opt-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--charcoal);
+      margin-bottom: 2px;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .opt-price {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .badge-habis {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: #6E625D;
+      color: #FFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Sulam Nama Box */
+    .embroidery-box {
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--maroon);
+      cursor: pointer;
+    }
+
+    .embroidery-fields {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--maroon);
+    }
+
+    .char-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .thread-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--maroon);
+      background: rgba(107, 29, 42, 0.08);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 16, 19, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--paper);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--maroon-dark);
+    }
+
+    .close-btn {
+      background: var(--ivory-deep);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--charcoal);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--charcoal);
+    }
+
+    .error-msg {
+      color: #B42318;
+      font-size: 0.76rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .wa-preview-box {
+      background: #EDF7F0;
+      border: 1px solid #B7DEC2;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      color: #1A3A27;
+      margin: 12px 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--maroon-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .stage-card { order: 1; }
+      .panel-card { order: 2; }
+      .register-card {
+        order: 3;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-seal">DA</div>
+        <div>
+          <div class="brand-title">De Ajeng Sewing Craft</div>
+          <div class="brand-sub">Palembang Heritage Bag Atelier • Sejak 2016</div>
+        </div>
+      </div>
+      <div class="proto-badge">Clickable MVP Prototype</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: Interactive Cash Register -->
+    <aside class="register-card" aria-label="Mesin Kasir Estimasi">
+      <div class="register-top">
+        <span class="register-label">Mesin Kasir Atelier</span>
+        <span style="font-size:0.75rem;color:var(--gold-light);">IDR (Rp)</span>
+      </div>
+
+      <div class="register-led">
+        <div class="led-caption">Total Estimasi</div>
+        <div id="registerTotal" class="led-total">Rp 450.000</div>
+      </div>
+
+      <div class="receipt-paper">
+        <div class="receipt-header">
+          <span>Rincian Pesanan</span>
+          <span id="receiptCount">1 item</span>
+        </div>
+        <ul id="receiptList" class="receipt-list"></ul>
+      </div>
+
+      <div class="register-actions">
+        <button id="btnProceed" class="btn btn-gold" type="button">
+          Lanjut Pesan via WhatsApp →
+        </button>
+        <button id="btnReset" class="btn btn-outline-light" type="button">
+          Reset Pilihan
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER: Layered Bag Preview Stage -->
+    <section class="card stage-card" aria-label="Pratinjau Tas Kustom">
+      <div class="stage-top">
+        <span id="stageFabricPill" class="fabric-pill">Jumputan Prada</span>
+        <button id="btnDownloadPng" class="btn btn-outline" type="button" style="padding:7px 12px;font-size:0.8rem;min-height:36px;">
+          ⬇ Simpan Gambar Tas (PNG)
+        </button>
+      </div>
+
+      <div class="stage-canvas-wrap">
+        <svg id="bagStageSvg" class="stage-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Heritage textile pattern overlays -->
+            <pattern id="pat-jumputan" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="12" r="3" fill="#E6CFA0" fill-opacity="0.45" />
+              <circle cx="12" cy="12" r="6" fill="none" stroke="#C6A25B" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="0" cy="0" r="2" fill="#E6CFA0" fill-opacity="0.35" />
+              <circle cx="24" cy="24" r="2" fill="#E6CFA0" fill-opacity="0.35" />
+            </pattern>
+            <pattern id="pat-songket" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M11 2 L20 11 L11 20 L2 11 Z" fill="none" stroke="#E8C77B" stroke-width="1.3" stroke-opacity="0.55" />
+              <circle cx="11" cy="11" r="2" fill="#F4DC9A" fill-opacity="0.65" />
+            </pattern>
+            <pattern id="pat-blongket" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M0 10 L10 0 L20 10 L10 20 Z" fill="none" stroke="#D8C294" stroke-width="1.1" stroke-opacity="0.45" />
+              <line x1="0" y1="10" x2="20" y2="10" stroke="#E8D8B5" stroke-width="0.6" stroke-opacity="0.35" />
+            </pattern>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#3E141C" flood-opacity="0.22" />
+            </filter>
+          </defs>
+
+          <!-- Floor shadow -->
+          <ellipse cx="200" cy="348" rx="115" ry="16" fill="#C9B7A3" fill-opacity="0.45" />
+
+          <!-- Layer 1: Optional Crossbody Leather Strap (behind bag) -->
+          <g id="layer-strap-leather" class="overlay-layer overlay-hidden">
+            <path d="M108 165 C75 75, 325 75, 292 165" fill="none" stroke="#5A3324" stroke-width="10" stroke-linecap="round" />
+            <path d="M108 165 C75 75, 325 75, 292 165" fill="none" stroke="#C6A25B" stroke-width="1.5" stroke-dasharray="4 4" />
+          </g>
+
+          <!-- Layer 2: Base Bag Handle (default or pearl) -->
+          <g id="layer-handle-default">
+            <path d="M142 152 C142 92, 258 92, 258 152" fill="none" stroke="#4D261D" stroke-width="12" stroke-linecap="round" />
+            <path d="M142 152 C142 92, 258 92, 258 152" fill="none" stroke="#C6A25B" stroke-width="1.4" stroke-dasharray="3 4" />
+          </g>
+
+          <g id="layer-handle-pearl" class="overlay-layer overlay-hidden">
+            <path d="M142 152 C142 88, 258 88, 258 152" fill="none" stroke="#C6A25B" stroke-width="2" />
+            <circle cx="144" cy="138" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="152" cy="121" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="166" cy="107" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="183" cy="99" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="200" cy="97" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="217" cy="99" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="234" cy="107" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="248" cy="121" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+            <circle cx="256" cy="138" r="8" fill="#FFFDF7" stroke="#D8CBB8" stroke-width="1.5" />
+          </g>
+
+          <!-- Layer 3: Bag Body (swapped dynamically by bag model) -->
+          <g id="layer-bag-body" filter="url(#softShadow)"></g>
+
+          <!-- Layer 4: Live Personal Name Embroidery (Sulam Nama) -->
+          <g id="layer-embroidery" class="overlay-layer overlay-hidden">
+            <rect id="embroideryPlate" x="128" y="218" width="144" height="44" rx="8" fill="rgba(42, 16, 22, 0.32)" stroke="#C6A25B" stroke-width="1" stroke-dasharray="3 2" />
+            <text id="embroideryTextSvg" x="200" y="246" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-weight="700" font-size="22" fill="#E8C77B" letter-spacing="1">NY. AJENG</text>
+          </g>
+
+          <!-- Layer 5: Beaded Sakura Floral Charm -->
+          <g id="layer-charm-sakura" class="overlay-layer overlay-hidden" transform="translate(274, 152)">
+            <line x1="0" y1="0" x2="0" y2="28" stroke="#C6A25B" stroke-width="2.5" />
+            <circle cx="0" cy="28" r="4" fill="#C6A25B" />
+            <g transform="translate(0, 46)">
+              <circle cx="0" cy="-12" r="9" fill="#F2B8C6" stroke="#C6A25B" stroke-width="1.2" />
+              <circle cx="11" cy="-3" r="9" fill="#F2B8C6" stroke="#C6A25B" stroke-width="1.2" />
+              <circle cx="7" cy="10" r="9" fill="#F2B8C6" stroke="#C6A25B" stroke-width="1.2" />
+              <circle cx="-7" cy="10" r="9" fill="#F2B8C6" stroke="#C6A25B" stroke-width="1.2" />
+              <circle cx="-11" cy="-3" r="9" fill="#F2B8C6" stroke="#C6A25B" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="6" fill="#E8C77B" />
+            </g>
+          </g>
+
+          <!-- Layer 6: Leather & Gold Thread Tassel -->
+          <g id="layer-tassel" class="overlay-layer overlay-hidden" transform="translate(124, 152)">
+            <line x1="0" y1="0" x2="0" y2="24" stroke="#C6A25B" stroke-width="2.5" />
+            <rect x="-7" y="22" width="14" height="10" rx="3" fill="#C6A25B" />
+            <path d="M-7 32 L-13 78 L-4 78 L-2 32 Z" fill="#6B1D2A" />
+            <path d="M-2 32 L-3 80 L3 80 L2 32 Z" fill="#C6A25B" />
+            <path d="M2 32 L4 78 L13 78 L7 32 Z" fill="#4B121C" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-meta">
+        <div>
+          <div id="stageBagName" class="stage-bag-name">Totebag Jumputan Prada Maroon</div>
+          <div id="stageBagNote" class="stage-bag-note">Kain heritage tetap • Tambah add-on & Sulam Nama di sebelah kanan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Customization Controls -->
+    <section class="card panel-card" aria-label="Pilihan Kustomisasi">
+      <!-- Step 1: Preset Bag -->
+      <div>
+        <div class="section-title">
+          <span>Pilih Tas Preset</span>
+          <span class="section-step">Langkah 1</span>
+        </div>
+        <div id="bagOptions" class="option-grid"></div>
+      </div>
+
+      <!-- Step 2: Add-ons -->
+      <div>
+        <div class="section-title">
+          <span>Pilih Add-On</span>
+          <span class="section-step">Langkah 2</span>
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">Charm & Tassel (bisa pilih lebih dari satu)</div>
+        <div id="charmOptions" class="option-grid" style="margin-bottom:12px;"></div>
+
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">Handle / Strap (pilih salah satu)</div>
+        <div id="strapOptions" class="option-grid"></div>
+      </div>
+
+      <!-- Step 3: Sulam Nama -->
+      <div>
+        <div class="section-title">
+          <span>Sulam Nama Personal</span>
+          <span class="section-step">Langkah 3</span>
+        </div>
+        <div class="embroidery-box">
+          <label class="toggle-row">
+            <div>
+              <strong style="font-size:0.88rem;color:var(--maroon-dark);">Tambah Sulam Nama</strong>
+              <div style="font-size:0.75rem;color:var(--muted);">+Rp 35.000 • Bordir nama/inisial di tas</div>
+            </div>
+            <input id="embroideryToggle" type="checkbox" />
+          </label>
+
+          <div id="embroideryFields" class="embroidery-fields" style="display:none;">
+            <div>
+              <input id="embroideryInput" class="input-field" type="text" maxlength="15" placeholder="Contoh: NY. AJENG" />
+              <div class="char-meta">
+                <span>Maksimal 15 karakter</span>
+                <span id="charCount">0/15</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.76rem;font-weight:600;margin-bottom:6px;color:var(--charcoal);">Warna Benang:</div>
+              <div id="threadSwatches" class="thread-swatches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Konfirmasi Pesanan Custom</h2>
+        <button id="btnCloseModal" class="close-btn" type="button" aria-label="Tutup">×</button>
+      </div>
+
+      <div id="checkoutFormView">
+        <div style="background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;font-size:0.84rem;">
+          <div style="font-weight:700;color:var(--maroon-dark);" id="modalBagSummary"></div>
+          <div style="color:var(--muted);margin-top:2px;" id="modalTotalSummary"></div>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="custName">Nama Pemesan *</label>
+            <input id="custName" class="input-field" type="text" placeholder="Contoh: Ibu Ajeng" required />
+            <div id="errName" class="error-msg">Mohon isi nama pemesan (minimal 2 karakter).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custAddress">Alamat / Kota Pengiriman *</label>
+            <input id="custAddress" class="input-field" type="text" placeholder="Contoh: Jl. Sudirman, Palembang" required />
+            <div id="errAddress" class="error-msg">Mohon isi alamat atau kota pengiriman (minimal 5 karakter).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custNotes">Catatan Tambahan (Opsional)</label>
+            <textarea id="custNotes" class="input-field" rows="2" placeholder="Contoh: Untuk acara tanggal 25, mohon info estimasi pengerjaan"></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button type="submit" class="btn btn-gold" style="flex:1;">
+              Catat & Kirim ke WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" style="display:none;">
+        <div style="background:#EDF7F0;border:1px solid #B7DEC2;border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div style="font-weight:700;color:var(--success);font-size:0.92rem;">✓ Pesanan Tercatat di Google Sheets (Demo)</div>
+          <div style="font-size:0.8rem;color:#2A4B37;margin-top:2px;">No. Pesanan: <strong id="generatedOrderId"></strong> • Status: Menunggu Konfirmasi WA</div>
+        </div>
+
+        <div style="font-size:0.8rem;font-weight:600;color:var(--muted);">Pratinjau Pesan WhatsApp:</div>
+        <div id="waPreviewBox" class="wa-preview-box"></div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a id="waRedirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="text-decoration:none;">
+            Buka WhatsApp De Ajeng →
+          </a>
+          <button id="btnModalDownloadPng" class="btn btn-outline" type="button">
+            ⬇ Simpan Gambar Tas (untuk dilampirkan di WA)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Gambar berhasil disimpan!</div>
+
+  <script>
+    // Demo Catalog (mirrors Google Sheets Katalog_Tas & Katalog_Addon)
+    const WHATSAPP_NUMBER = "6281234567890"; // Placeholder — replace with Ibu Ajeng's official WA number
+    const EMBROIDERY_FEE = 35000;
+
+    const BAGS = [
+      {
+        id: "TAS-01",
+        name: "Totebag Jumputan Prada Maroon",
+        fabric: "Jumputan Prada",
+        price: 450000,
+        status: "Tersedia",
+        color: "#6B1D2A",
+        trim: "#C6A25B",
+        pattern: "url(#pat-jumputan)",
+        shape: "tote"
+      },
+      {
+        id: "TAS-02",
+        name: "Serenity Clutch Songket Gold",
+        fabric: "Songket Palembang",
+        price: 380000,
+        status: "Tersedia",
+        color: "#8B5A2B",
+        trim: "#E8C77B",
+        pattern: "url(#pat-songket)",
+        shape: "clutch"
+      },
+      {
+        id: "TAS-03",
+        name: "Lotusbag Blongket Indigo",
+        fabric: "Blongket",
+        price: 420000,
+        status: "Tersedia",
+        color: "#1F3654",
+        trim: "#D5B36A",
+        pattern: "url(#pat-blongket)",
+        shape: "lotus"
+      },
+      {
+        id: "TAS-04",
+        name: "Knot Bag Beludru Sulam Angkinan",
+        fabric: "Beludru Sutra",
+        price: 395000,
+        status: "Habis",
+        color: "#1B4D3E",
+        trim: "#C6A25B",
+        pattern: "url(#pat-songket)",
+        shape: "tote"
+      }
+    ];
+
+    const ADDONS = [
+      { id: "ADD-01", category: "charm", name: "Charm Bunga Payet Sakura", price: 45000, status: "Tersedia", layerId: "layer-charm-sakura" },
+      { id: "ADD-02", category: "charm", name: "Tassel Kulit & Benang Emas", price: 35000, status: "Tersedia", layerId: "layer-tassel" },
+      { id: "ADD-03", category: "strap", name: "Handle Mutiara", price: 65000, status: "Tersedia", layerId: "layer-handle-pearl" },
+      { id: "ADD-04", category: "strap", name: "Tali Selempang Kulit", price: 75000, status: "Tersedia", layerId: "layer-strap-leather" }
+    ];
+
+    const THREADS = [
+      { id: "emas", label: "Emas", hex: "#E8C77B" },
+      { id: "ivory", label: "Putih Gading", hex: "#FFFDF7" },
+      { id: "maroon", label: "Maroon", hex: "#F2A7B5" }
+    ];
+
+    // App State
+    const state = {
+      bagId: BAGS[0].id,
+      charms: new Set(),
+      strapId: null,
+      embroideryEnabled: false,
+      embroideryText: "",
+      threadId: "emas"
+    };
+
+    const formatRp = (num) => "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    const getSelectedBag = () => BAGS.find((b) => b.id === state.bagId);
+    const getSelectedThread = () => THREADS.find((t) => t.id === state.threadId);
+
+    function getSelectedAddons() {
+      const list = [];
+      state.charms.forEach((id) => {
+        const a = ADDONS.find((x) => x.id === id);
+        if (a) list.push(a);
+      });
+      if (state.strapId) {
+        const s = ADDONS.find((x) => x.id === state.strapId);
+        if (s) list.push(s);
+      }
+      return list;
+    }
+
+    function calculateTotal() {
+      const bag = getSelectedBag();
+      let total = bag.price;
+      getSelectedAddons().forEach((a) => (total += a.price));
+      if (state.embroideryEnabled && state.embroideryText.trim().length > 0) {
+        total += EMBROIDERY_FEE;
+      }
+      return total;
+    }
+
+    function renderBagShape(bag) {
+      const container = document.getElementById("layer-bag-body");
+      if (bag.shape === "clutch") {
+        container.innerHTML = `
+          <rect x="82" y="185" width="236" height="138" rx="22" fill="${bag.color}" stroke="${bag.trim}" stroke-width="3" />
+          <rect x="88" y="191" width="224" height="126" rx="18" fill="${bag.pattern}" />
+          <path d="M84 205 L200 262 L316 205" fill="none" stroke="${bag.trim}" stroke-width="2.5" />
+          <circle cx="200" cy="262" r="7" fill="${bag.trim}" />
+        `;
+      } else if (bag.shape === "lotus") {
+        container.innerHTML = `
+          <path d="M115 162 Q92 250 122 325 Q200 345 278 325 Q308 250 285 162 Z" fill="${bag.color}" stroke="${bag.trim}" stroke-width="3" />
+          <path d="M120 168 Q98 248 126 319 Q200 338 274 319 Q302 248 280 168 Z" fill="${bag.pattern}" />
+          <path d="M115 178 Q200 198 285 178" fill="none" stroke="${bag.trim}" stroke-width="4" />
+        `;
+      } else {
+        // Structured Tote
+        container.innerHTML = `
+          <path d="M104 152 L296 152 L284 334 Q282 342 272 342 L128 342 Q118 342 116 334 Z" fill="${bag.color}" stroke="${bag.trim}" stroke-width="3" />
+          <path d="M110 158 L290 158 L279 328 Q277 336 268 336 L132 336 Q123 336 121 328 Z" fill="${bag.pattern}" />
+          <line x1="106" y1="172" x2="294" y2="172" stroke="${bag.trim}" stroke-width="2" />
+          <circle cx="142" cy="162" r="4" fill="${bag.trim}" />
+          <circle cx="258" cy="162" r="4" fill="${bag.trim}" />
+        `;
+      }
+    }
+
+    function renderUI() {
+      const bag = getSelectedBag();
+      renderBagShape(bag);
+
+      // Update stage meta
+      document.getElementById("stageFabricPill").textContent = bag.fabric;
+      document.getElementById("stageBagName").textContent = bag.name;
+
+      // Toggle overlays
+      const hasPearl = state.strapId === "ADD-03";
+      document.getElementById("layer-handle-default").classList.toggle("overlay-hidden", hasPearl || bag.shape === "clutch");
+      document.getElementById("layer-handle-pearl").classList.toggle("overlay-hidden", !hasPearl);
+      document.getElementById("layer-strap-leather").classList.toggle("overlay-hidden", state.strapId !== "ADD-04");
+      document.getElementById("layer-charm-sakura").classList.toggle("overlay-hidden", !state.charms.has("ADD-01"));
+      document.getElementById("layer-tassel").classList.toggle("overlay-hidden", !state.charms.has("ADD-02"));
+
+      // Embroidery overlay
+      const embLayer = document.getElementById("layer-embroidery");
+      const embTextEl = document.getElementById("embroideryTextSvg");
+      const cleanText = state.embroideryText.trim();
+      const showEmb = state.embroideryEnabled && cleanText.length > 0;
+      embLayer.classList.toggle("overlay-hidden", !showEmb);
+      if (showEmb) {
+        embTextEl.textContent = cleanText;
+        embTextEl.setAttribute("fill", getSelectedThread().hex);
+      }
+
+      // Render Bag Buttons
+      const bagContainer = document.getElementById("bagOptions");
+      bagContainer.innerHTML = BAGS.map((b) => {
+        const disabled = b.status === "Habis";
+        const active = state.bagId === b.id;
+        return `
+          <button type="button" class="option-btn ${active ? "active" : ""}" data-bag="${b.id}" ${disabled ? "disabled" : ""}>
+            ${disabled ? '<span class="badge-habis">Habis</span>' : ""}
+            <span class="opt-name">${b.name}</span>
+            <span class="opt-sub">${b.fabric}</span>
+            <span class="opt-price">${formatRp(b.price)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Add-on Buttons
+      const charmContainer = document.getElementById("charmOptions");
+      charmContainer.innerHTML = ADDONS.filter((a) => a.category === "charm").map((a) => `
+        <button type="button" class="option-btn ${state.charms.has(a.id) ? "active" : ""}" data-charm="${a.id}">
+          <span class="opt-name">${a.name}</span>
+          <span class="opt-price">+${formatRp(a.price)}</span>
+        </button>
+      `).join("");
+
+      const strapContainer = document.getElementById("strapOptions");
+      strapContainer.innerHTML = ADDONS.filter((a) => a.category === "strap").map((a) => `
+        <button type="button" class="option-btn ${state.strapId === a.id ? "active" : ""}" data-strap="${a.id}">
+          <span class="opt-name">${a.name}</span>
+          <span class="opt-price">+${formatRp(a.price)}</span>
+        </button>
+      `).join("");
+
+      // Render Thread Swatches
+      const threadContainer = document.getElementById("threadSwatches");
+      threadContainer.innerHTML = THREADS.map((t) => `
+        <button type="button" class="swatch-btn ${state.threadId === t.id ? "active" : ""}" data-thread="${t.id}">
+          <span class="swatch-dot" style="background:${t.hex}"></span>
+          ${t.label}
+        </button>
+      `).join("");
+
+      // Render Cash Register Receipt
+      const receiptItems = [
+        { name: bag.name, sub: bag.fabric, price: bag.price }
+      ];
+      getSelectedAddons().forEach((a) => {
+        receiptItems.push({ name: a.name, sub: "Add-on", price: a.price });
+      });
+      if (showEmb) {
+        receiptItems.push({
+          name: `Sulam Nama: "${cleanText}"`,
+          sub: `Benang ${getSelectedThread().label}`,
+          price: EMBROIDERY_FEE
+        });
+      }
+
+      document.getElementById("receiptCount").textContent = `${receiptItems.length} item`;
+      document.getElementById("receiptList").innerHTML = receiptItems.map((it) => `
+        <li class="receipt-item">
+          <div>
+            <span class="receipt-item-name">${it.name}</span>
+            <span class="receipt-item-sub">${it.sub}</span>
+          </div>
+          <span class="receipt-item-price">${formatRp(it.price)}</span>
+        </li>
+      `).join("");
+
+      const totalEl = document.getElementById("registerTotal");
+      totalEl.textContent = formatRp(calculateTotal());
+      totalEl.classList.remove("bump");
+      void totalEl.offsetWidth;
+      totalEl.classList.add("bump");
+    }
+
+    // Event Delegation for Controls
+    document.getElementById("bagOptions").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-bag]");
+      if (!btn || btn.disabled) return;
+      state.bagId = btn.dataset.bag;
+      renderUI();
+    });
+
+    document.getElementById("charmOptions").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-charm]");
+      if (!btn) return;
+      const id = btn.dataset.charm;
+      if (state.charms.has(id)) state.charms.delete(id);
+      else state.charms.add(id);
+      renderUI();
+    });
+
+    document.getElementById("strapOptions").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-strap]");
+      if (!btn) return;
+      const id = btn.dataset.strap;
+      state.strapId = state.strapId === id ? null : id;
+      renderUI();
+    });
+
+    document.getElementById("threadSwatches").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-thread]");
+      if (!btn) return;
+      state.threadId = btn.dataset.thread;
+      renderUI();
+    });
+
+    const embToggle = document.getElementById("embroideryToggle");
+    const embFields = document.getElementById("embroideryFields");
+    const embInput = document.getElementById("embroideryInput");
+    const charCount = document.getElementById("charCount");
+
+    embToggle.addEventListener("change", () => {
+      state.embroideryEnabled = embToggle.checked;
+      embFields.style.display = state.embroideryEnabled ? "flex" : "none";
+      if (state.embroideryEnabled && !state.embroideryText) {
+        embInput.focus();
+      }
+      renderUI();
+    });
+
+    embInput.addEventListener("input", () => {
+      state.embroideryText = embInput.value;
+      charCount.textContent = `${embInput.value.length}/15`;
+      renderUI();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.charms.clear();
+      state.strapId = null;
+      state.embroideryEnabled = false;
+      state.embroideryText = "";
+      embToggle.checked = false;
+      embFields.style.display = "none";
+      embInput.value = "";
+      charCount.textContent = "0/15";
+      renderUI();
+      showToast("Pilihan kustomisasi direset.");
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Download "My Custom Bag" PNG Card via Canvas
+    async function downloadSummaryCard() {
+      const bag = getSelectedBag();
+      const addons = getSelectedAddons();
+      const cleanText = state.embroideryText.trim();
+      const showEmb = state.embroideryEnabled && cleanText.length > 0;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#FAF6F0";
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Header Banner
+      ctx.fillStyle = "#5A1622";
+      ctx.fillRect(0, 0, 1080, 165);
+      ctx.fillStyle = "#C6A25B";
+      ctx.fillRect(0, 165, 1080, 8);
+
+      ctx.fillStyle = "#FFFDF9";
+      ctx.font = "bold 46px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("De Ajeng Sewing Craft", 540, 85);
+      ctx.fillStyle = "#E6CFA0";
+      ctx.font = "24px sans-serif";
+      ctx.fillText("MY CUSTOM HERITAGE BAG • PALEMBANG", 540, 130);
+
+      // Render SVG onto Canvas
+      const svgEl = document.getElementById("bagStageSvg");
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        ctx.fillStyle = "#FFFDF9";
+        ctx.strokeStyle = "#E5D9C8";
+        ctx.lineWidth = 3;
+        ctx.fillRect(140, 210, 800, 620);
+        ctx.strokeRect(140, 210, 800, 620);
+
+        ctx.drawImage(img, 240, 220, 600, 600);
+        URL.revokeObjectURL(url);
+
+        // Spec Summary Box
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#4B121C";
+        ctx.font = "bold 36px Georgia, serif";
+        ctx.fillText(bag.name, 100, 910);
+
+        ctx.fillStyle = "#6E625D";
+        ctx.font = "26px sans-serif";
+        let y = 965;
+        ctx.fillText(`• Kain: ${bag.fabric} (${formatRp(bag.price)})`, 100, y);
+        y += 46;
+
+        if (addons.length > 0) {
+          addons.forEach((a) => {
+            ctx.fillText(`• Add-on: ${a.name} (+${formatRp(a.price)})`, 100, y);
+            y += 44;
+          });
+        } else {
+          ctx.fillText("• Add-on: Tanpa tambahan", 100, y);
+          y += 44;
+        }
+
+        if (showEmb) {
+          ctx.fillText(`• Sulam Nama: "${cleanText}" — Benang ${getSelectedThread().label} (+${formatRp(EMBROIDERY_FEE)})`, 100, y);
+          y += 50;
+        }
+
+        // Divider & Total
+        ctx.strokeStyle = "#C6A25B";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(100, 1185);
+        ctx.lineTo(980, 1185);
+        ctx.stroke();
+
+        ctx.fillStyle = "#6B1D2A";
+        ctx.font = "bold 42px sans-serif";
+        ctx.fillText(`Total Estimasi: ${formatRp(calculateTotal())}`, 100, 1250);
+
+        ctx.fillStyle = "#6E625D";
+        ctx.font = "22px sans-serif";
+        ctx.fillText("@deajengsewingcraft • Lampirkan gambar ini saat konfirmasi di WhatsApp", 100, 1300);
+
+        const link = document.createElement("a");
+        link.download = `deajeng-custom-bag-${bag.id.toLowerCase()}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Gambar berhasil disimpan!");
+      };
+      img.src = url;
+    }
+
+    document.getElementById("btnDownloadPng").addEventListener("click", downloadSummaryCard);
+    document.getElementById("btnModalDownloadPng").addEventListener("click", downloadSummaryCard);
+
+    // Checkout Modal
+    const modal = document.getElementById("checkoutModal");
+    const formView = document.getElementById("checkoutFormView");
+    const successView = document.getElementById("checkoutSuccessView");
+
+    document.getElementById("btnProceed").addEventListener("click", () => {
+      const bag = getSelectedBag();
+      document.getElementById("modalBagSummary").textContent = bag.name;
+      document.getElementById("modalTotalSummary").textContent = `Total Estimasi: ${formatRp(calculateTotal())}`;
+      formView.style.display = "block";
+      successView.style.display = "none";
+      modal.classList.add("open");
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+
+      const validName = name.length >= 2;
+      const validAddr = address.length >= 5;
+      document.getElementById("errName").style.display = validName ? "none" : "block";
+      document.getElementById("errAddress").style.display = validAddr ? "none" : "block";
+      if (!validName || !validAddr) return;
+
+      const now = new Date();
+      const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+      const orderId = `DAJ-${ymd}-${String(Math.floor(100 + Math.random() * 899))}`;
+
+      const bag = getSelectedBag();
+      const addons = getSelectedAddons();
+      const cleanText = state.embroideryText.trim();
+      const showEmb = state.embroideryEnabled && cleanText.length > 0;
+
+      const addonText = addons.length > 0
+        ? addons.map((a) => `${a.name} (${formatRp(a.price)})`).join(", ")
+        : "-";
+      const embLine = showEmb
+        ? `"${cleanText}" - Benang ${getSelectedThread().label} (${formatRp(EMBROIDERY_FEE)})`
+        : "-";
+
+      const waMessage = [
+        "Halo De Ajeng Sewing Craft, saya ingin memesan custom bag berikut:",
+        "",
+        `No. Pesanan: ${orderId}`,
+        `Tas: ${bag.name} (${formatRp(bag.price)})`,
+        `Add-on: ${addonText}`,
+        `Sulam Nama: ${embLine}`,
+        "--------------------------------",
+        `Total Estimasi: ${formatRp(calculateTotal())}`,
+        "",
+        `Nama Pemesan: ${name}`,
+        `Alamat/Kota: ${address}`,
+        `Catatan: ${notes || "-"}`,
+        "",
+        "(Saya juga lampirkan gambar preview tas custom saya)"
+      ].join("\n");
+
+      document.getElementById("generatedOrderId").textContent = orderId;
+      document.getElementById("waPreviewBox").textContent = waMessage;
+      document.getElementById("waRedirectLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+      formView.style.display = "none";
+      successView.style.display = "block";
+    });
+
+    // Initial render
+    renderUI();
+  </script>
+</body>
+</html>
