@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+
+# Next.js build output & generated types
+/.next/
+/out/
+next-env.d.ts
+
+# Environment variables & secrets (allow .env.example)
+.env
+.env.*
+!.env.example
+
+# Credentials / keys
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# TypeScript & logs
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
